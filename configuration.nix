@@ -30,7 +30,7 @@
       device = "nodev";
       configurationLimit = 5;
       useOSProber = true;
-      theme = /boot/grub/themes/grub-of-tsushima-black;
+      theme = ./themes/grub-of-tsushima-black;
     };
     efi = {
       canTouchEfiVariables = true;
@@ -77,7 +77,16 @@
   time.timeZone = "Asia/Kolkata";
 
   services.xserver.enable = true;
-  services.displayManager.ly.enable = true;
+  services.displayManager.ly = {
+    enable = true;
+    settings = {
+      animate = true;
+      animation = 1;
+      bigclock = true;
+      hide_key_hints = true;
+      load = true;
+      };
+  };
   programs.hyprland.enable = true;
 
   services.xserver.excludePackages = [ pkgs.xterm ];
