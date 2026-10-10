@@ -30,7 +30,6 @@
     tree
     kitty
     opencode
-    signal-desktop
     proton-vpn
     proton-pass
     obs-studio
