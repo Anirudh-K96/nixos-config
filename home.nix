@@ -14,6 +14,8 @@
     ./home/kitty.nix
     ./home/noctalia.nix
     ./home/hyprland.nix
+    ./home/zen-browser.nix
+    ./home/nautilus.nix
   ];
 
   home.packages = with pkgs; [
@@ -44,12 +46,4 @@
 
   programs.home-manager.enable = true;
 
-  programs.zen-browser = {
-    enable = true;
-    setAsDefaultBrowser = true;
-    policies = {
-      DisableTelemetry = true;
-      DisableAppUpdate = true;
-    };
-  };
 }
