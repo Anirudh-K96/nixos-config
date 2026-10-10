@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, home-pkg, ... }:
 
 {
   home-manager.users.anirudh = {
