@@ -9,13 +9,11 @@
     inputs.zen-browser.homeModules.default
     ./home/fish.nix
     ./home/starship.nix
-    #./home/gnome.nix
     ./home/spicetify.nix
     ./home/kitty.nix
     ./home/noctalia.nix
     ./home/hyprland.nix
     ./home/zen-browser.nix
-    ./home/nautilus.nix
   ];
 
   home.packages = with pkgs; [
