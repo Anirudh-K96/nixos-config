@@ -40,6 +40,7 @@
     pfetch
     nautilus
     kicad
+    mpv
   ];
 
   programs.home-manager.enable = true;
