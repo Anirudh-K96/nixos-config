@@ -44,5 +44,6 @@
   ];
 
   programs.home-manager.enable = true;
+  programs.gpu-screen-recorder.enable = true;
 
 }

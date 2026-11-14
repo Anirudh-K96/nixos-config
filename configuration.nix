@@ -70,8 +70,9 @@
   networking.networkmanager.enable = true;
   networking.networkmanager.wifi.powersave = true;
 
-  programs.kdeconnect = {
-    enable = true;
+  programs.appimage = {
+  enable = true;
+  binfmt = true;
   };
 
   time.timeZone = "Asia/Kolkata";
