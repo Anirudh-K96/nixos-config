@@ -157,6 +157,8 @@
     nerd-fonts.geist-mono
   ];
   programs.fish.enable = true;
+  programs.gpu-screen-recorder.enable = true;
+
 
   programs.nix-ld.enable = true;
 
