@@ -18,6 +18,10 @@
         enabled = true;
         default.path = "/run/current-system/sw/share/backgrounds/gnome/adwaita-l.jpg";
       };
+
+      plugins = {
+        enabled = [ "noctalia/screen_recorder" ];
+      };
     };
   };
 }

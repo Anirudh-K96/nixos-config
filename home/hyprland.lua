@@ -259,6 +259,7 @@ hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle sessi
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("noctalia msg settings-open"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("noctalia msg panel-open control-center"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("noctalia msg plugin noctalia/screen_recorder:service all toggle"))
 
 -- Window management
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
