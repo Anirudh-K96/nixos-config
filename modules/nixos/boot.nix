@@ -22,8 +22,5 @@
   boot.resumeDevice = "/dev/disk/by-uuid/2873b7f2-11b3-454c-8811-d2e264479a81";
   boot.kernelParams = [
     "resume=UUID=2873b7f2-11b3-454c-8811-d2e264479a81"
-    "i915.enable_fbc=1"
-    "i915.enable_psr=1"
-    "i915.enable_dc=-1"
   ];
 }
