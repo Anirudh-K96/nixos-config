@@ -17,6 +17,15 @@
   # --- Hyprland ---
   programs.hyprland.enable = true;
 
+  # --- XDG Desktop Portal ---
+  xdg.portal.config.hyprland = {
+    default = [
+      "hyprland"
+      "gtk"
+    ];
+    "org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+  };
+
   # --- Environment ---
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
