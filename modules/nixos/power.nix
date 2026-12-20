@@ -11,14 +11,14 @@
 
   # --- Lid and idle actions ---
   services.logind.settings.Login = {
-    HandleLidSwitch = "hibernate";
-    HandleLidSwitchDocked = "hibernate";
-    HandleLidSwitchExternalPower = "hibernate";
+    HandleLidSwitch = "suspend-then-hibernate";
+    HandleLidSwitchDocked = "suspend-then-hibernate";
+    HandleLidSwitchExternalPower = "suspend-then-hibernate";
     IdleAction = "hibernate";
     IdleActionSec = "5min";
   };
 
   systemd.sleep.settings.Sleep = {
-    HibernateDelaySec = "5min";
+    HibernateDelaySec = "2min";
   };
 }
