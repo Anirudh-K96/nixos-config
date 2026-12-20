@@ -27,18 +27,10 @@ def fetch_models():
         return json.load(resp)["data"]
 
 
-def is_zero(value):
-    try:
-        return value not in (None, "") and float(value) == 0
-    except (TypeError, ValueError):
-        return False
-
-
 def is_free(model):
-    pricing = model.get("pricing") or {}
-    return model["id"].endswith(":free") or (
-        is_zero(pricing.get("prompt")) and is_zero(pricing.get("completion"))
-    )
+    # Only trust OpenRouter's naming. Zero token pricing alone also matches
+    # per-request models (music/image generation) that are not actually free.
+    return model["id"].endswith(":free") or model["id"] == "openrouter/free"
 
 
 def show(label, ids):
