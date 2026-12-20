@@ -18,7 +18,7 @@
     obs-studio
     kdePackages.kdenlive
     man-pages
-    libreoffice-fresh
+    libreoffice
     qbittorrent
     pfetch
     pkgs-unstable.luciole
