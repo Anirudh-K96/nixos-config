@@ -56,9 +56,5 @@
       active_border_color = "#b58fff";
       inactive_border_color = "#110d1a";
     };
-
-    extraConfig = ''
-      linux_display_server x11
-    '';
   };
 }

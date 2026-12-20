@@ -5,7 +5,6 @@
   # --- CPU and power daemons ---
   powerManagement = {
     enable = true;
-    cpuFreqGovernor = "powersave";
   };
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
