@@ -57,6 +57,9 @@ end)
 -----------------------
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
+local screenShaderPath = os.getenv("HOME") .. "/.config/hypr/shaders/screen-tune.glsl"
+local screenShaderEnabled = true
+
 hl.config({
     general = {
         gaps_in          = 5,
@@ -85,6 +88,8 @@ hl.config({
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
+
+        screen_shader    = screenShaderPath,
 
         shadow           = {
             enabled      = true,
@@ -228,6 +233,13 @@ hl.device({
 ---------------------
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+
+hl.bind(mainMod .. " + SHIFT + C", function()
+    screenShaderEnabled = not screenShaderEnabled
+    hl.config({
+        ["decoration.screen_shader"] = screenShaderEnabled and screenShaderPath or "",
+    })
+end)
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
