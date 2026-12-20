@@ -1,5 +1,5 @@
 # Home Manager user packages.
-{ pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
   # --- User packages ---
@@ -21,7 +21,7 @@
     libreoffice-fresh
     qbittorrent
     pfetch
-    nautilus
+    pkgs-unstable.luciole
     kicad
     mpv
   ];

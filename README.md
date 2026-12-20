@@ -69,7 +69,7 @@ Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https
 
 ### Apps, declared
 
-- **Daily drivers** — Zen Browser, Zed, Neovim, Obsidian, Vesktop, Proton VPN, Proton Pass, qBittorrent, mpv, Nautilus, and GitHub CLI.
+- **Daily drivers** — Zen Browser, Zed, Neovim, Obsidian, Vesktop, Proton VPN, Proton Pass, qBittorrent, mpv, Luciole, and GitHub CLI.
 - **Media kit** — OBS Studio, Kdenlive, `gpu-screen-recorder`, LibreOffice, and Spicetify with the Comfy theme plus `adblock`, `shuffle`, `fullScreen`, and `coverAmbience`.
 - **EEE coursework** — KiCad, GCC, `clang-tools`, LibreOffice, and `nixd`/`nixfmt` for editing this flake itself.
 
