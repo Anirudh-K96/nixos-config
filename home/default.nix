@@ -1,5 +1,10 @@
 # Home Manager entry point.
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -19,6 +24,16 @@
   home.username = "anirudh";
   home.homeDirectory = "/home/anirudh";
   home.stateVersion = "26.05";
+
+  # --- GTK ---
+  # Luciole only follows the user-set GTK font, so mirror Noctalia's font.
+  gtk = {
+    enable = true;
+    font = {
+      name = config.programs.noctalia.settings.shell.font_family;
+      size = 11;
+    };
+  };
 
   # --- Pointer cursor ---
   home.pointerCursor = {

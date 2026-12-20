@@ -12,6 +12,8 @@
     package = pkgs-unstable.noctalia;
 
     settings = {
+      shell.font_family = "Adwaita Sans";
+
       theme = {
         mode = "dark";
         source = "builtin";
