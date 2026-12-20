@@ -17,7 +17,7 @@
   ];
 
   home-manager = {
-    extraSpecialArgs = { inherit inputs; };
+    extraSpecialArgs = { inherit inputs pkgs-unstable; };
     useGlobalPkgs = true;
     useUserPackages = true;
     users.anirudh = import ./home.nix;
@@ -135,7 +135,6 @@
     sassc
     gcc
     clang-tools
-    inputs.noctalia.packages.${stdenv.hostPlatform.system}.default
     bibata-cursors
     powertop
     (pkgs.runCommand "zed-extra-icons" { } ''
@@ -149,6 +148,7 @@
     libva-utils
     adwaita-fonts
     libnotify
+    pkgs-unstable.opencode-desktop
   ];
 
   fonts.packages = with pkgs; [

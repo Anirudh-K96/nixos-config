@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs-unstable, ... }:
 {
   imports = [
     inputs.noctalia.homeModules.default
@@ -6,6 +6,7 @@
 
   programs.noctalia = {
     enable = true;
+    package = pkgs-unstable.noctalia;
 
     settings = {
       theme = {
