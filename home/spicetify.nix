@@ -1,9 +1,10 @@
+# Spicetify configuration.
 { inputs, pkgs, ... }:
+
 {
-  # 1. Import the module directly from inputs
   imports = [ inputs.spicetify-nix.homeManagerModules.default ];
 
-  # 2. Configure the program
+  # --- Spicetify ---
   programs.spicetify =
     let
       spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};

@@ -1,15 +1,17 @@
+# Starship prompt configuration.
 { ... }:
 
 {
+  # --- Starship ---
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
 
     settings = {
       format = ''
-[╭╴](fg:arrow)$username$os$git_branch(at $directory)$fill $cmd_duration $time($python$conda$nodejs$c$rust$java)
-[╰─](fg:arrow)$character
-'';
+        [╭╴](fg:arrow)$username$os$git_branch(at $directory)$fill $cmd_duration $time($python$conda$nodejs$c$rust$java)
+        [╰─](fg:arrow)$character
+      '';
 
       add_newline = true;
       palette = "normal";
@@ -76,7 +78,7 @@
         before_repo_root_style = "fg:directory";
         truncation_symbol = "…/";
         truncate_to_repo = true;
-        read_only ="  ";
+        read_only = "  ";
       };
 
       time = {

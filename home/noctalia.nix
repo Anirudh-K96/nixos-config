@@ -1,9 +1,12 @@
+# Noctalia shell configuration.
 { inputs, pkgs-unstable, ... }:
+
 {
   imports = [
     inputs.noctalia.homeModules.default
   ];
 
+  # --- Noctalia ---
   programs.noctalia = {
     enable = true;
     package = pkgs-unstable.noctalia;
@@ -17,7 +20,7 @@
 
       wallpaper = {
         enabled = true;
-        default.path = "/run/current-system/sw/share/backgrounds/gnome/adwaita-l.jpg";
+        default.path = "${pkgs-unstable.noctalia}/share/noctalia/assets/noctalia-wallpaper.png";
       };
 
       plugins = {

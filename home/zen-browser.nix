@@ -1,6 +1,8 @@
-  { ... }:
+# Zen Browser configuration.
+{ ... }:
 
-  {
+{
+  # --- Zen Browser ---
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
@@ -9,5 +11,4 @@
       DisableAppUpdate = true;
     };
   };
-  }
-
+}

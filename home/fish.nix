@@ -1,6 +1,8 @@
+# Fish shell configuration.
 { ... }:
 
 {
+  # --- Fish ---
   programs.fish = {
     enable = true;
     interactiveShellInit = ''

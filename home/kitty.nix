@@ -1,6 +1,8 @@
+# Kitty terminal configuration.
 { ... }:
 
 {
+  # --- Kitty ---
   programs.kitty = {
     enable = true;
 
@@ -8,7 +10,6 @@
       name = "GeistMono Nerd Font";
       size = 13;
     };
-
 
     settings = {
       background_opacity = "0.75";
@@ -26,24 +27,24 @@
       url_color = "#b58fff";
 
       # Full 16-color palette (Standard)
-      color0 = "#000000";   # Black / base
-      color1 = "#ff6f9b";   # Red / love
-      color2 = "#a8e6cf";   # Green / pine
-      color3 = "#d8b4ff";   # Yellow / gold
-      color4 = "#b58fff";   # Blue / iris
-      color5 = "#e0c1ff";   # Magenta / rose
-      color6 = "#4c3a70";   # Cyan / overlay
-      color7 = "#c79aff";   # White (light gray) / subtle
+      color0 = "#000000"; # Black / base
+      color1 = "#ff6f9b"; # Red / love
+      color2 = "#a8e6cf"; # Green / pine
+      color3 = "#d8b4ff"; # Yellow / gold
+      color4 = "#b58fff"; # Blue / iris
+      color5 = "#e0c1ff"; # Magenta / rose
+      color6 = "#4c3a70"; # Cyan / overlay
+      color7 = "#c79aff"; # White (light gray) / subtle
 
       # Bright colors
-      color8 = "#110d1a";   # Bright black (dim surface)
-      color9 = "#ff6f9b";   # Bright red
-      color10 = "#a8e6cf";  # Bright green
-      color11 = "#d8b4ff";  # Bright yellow
-      color12 = "#b58fff";  # Bright blue
-      color13 = "#e0c1ff";  # Bright magenta
-      color14 = "#4c3a70";  # Bright cyan
-      color15 = "#e8d8ff";  # Bright white
+      color8 = "#110d1a"; # Bright black (dim surface)
+      color9 = "#ff6f9b"; # Bright red
+      color10 = "#a8e6cf"; # Bright green
+      color11 = "#d8b4ff"; # Bright yellow
+      color12 = "#b58fff"; # Bright blue
+      color13 = "#e0c1ff"; # Bright magenta
+      color14 = "#4c3a70"; # Bright cyan
+      color15 = "#e8d8ff"; # Bright white
 
       # Tabs
       active_tab_foreground = "#000000";

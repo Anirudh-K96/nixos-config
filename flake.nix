@@ -30,16 +30,19 @@
       nixpkgs-unstable,
       ...
     }@inputs:
+    let
+      system = "x86_64-linux";
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    in
     {
-      nixosConfigurations."voidinator" = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.voidinator = nixpkgs.lib.nixosSystem {
         specialArgs = {
-          inherit inputs;
-          pkgs-unstable = import nixpkgs-unstable {
-            system = "x86_64-linux";
-            config.allowUnfree = true;
-          };
+          inherit inputs pkgs-unstable;
         };
-        modules = [ ./configuration.nix ];
+        modules = [ ./hosts/voidinator ];
       };
     };
 }

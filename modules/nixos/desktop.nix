@@ -1,0 +1,32 @@
+# Desktop environment, display manager, Hyprland, and fonts.
+{ pkgs, ... }:
+
+{
+  # --- Display manager ---
+  services.displayManager.ly = {
+    enable = true;
+    settings = {
+      animate = true;
+      animation = 1;
+      bigclock = true;
+      hide_key_hints = true;
+      load = true;
+    };
+  };
+
+  # --- Hyprland ---
+  programs.hyprland.enable = true;
+
+  # --- Environment ---
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # --- Input ---
+  services.libinput.enable = true;
+
+  # --- Fonts ---
+  fonts.packages = with pkgs; [
+    adwaita-fonts
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.geist-mono
+  ];
+}
