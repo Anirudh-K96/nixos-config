@@ -121,7 +121,7 @@ hl.curve("mySlide", { type = "bezier", points = { { 0.45, 0 }, { 0.55, 1 } } })
 
 -- Smooth spring
 -- Gentle spring
-hl.curve("mySpring", { type = "spring", mass = 1, stiffness = 100, damping = 14 })
+hl.curve("mySpring", { type = "spring", mass = 1, stiffness = 200, damping = 20 })
 
 hl.animation({ leaf = "global", enabled = true, speed = 7, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 8, bezier = "mySmooth" })
