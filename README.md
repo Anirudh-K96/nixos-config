@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/NixOS-26.11_Zokor-4c3a70?style=for-the-badge&logo=nixos&logoColor=e8d8ff&labelColor=110d1a" alt="NixOS 26.11 Zokor">
   <img src="https://img.shields.io/badge/Nix-Flakes-4c3a70?style=for-the-badge&logo=nixos&logoColor=e8d8ff&labelColor=110d1a" alt="Nix Flakes">
   <img src="https://img.shields.io/badge/Home_Manager-release_26.11-4c3a70?style=for-the-badge&logo=nixos&logoColor=e8d8ff&labelColor=110d1a" alt="Home Manager release 26.11">
-  <img src="https://img.shields.io/badge/Hyprland-0.57.2-4c3a70?style=for-the-badge&logo=hyprland&logoColor=e8d8ff&labelColor=110d1a" alt="Hyprland 0.57.2">
+  <img src="https://img.shields.io/badge/Hyprland-4c3a70?style=for-the-badge&logo=hyprland&logoColor=e8d8ff&labelColor=110d1a" alt="Hyprland">
   <br>
   <img src="https://img.shields.io/badge/Wayland-compositor-4c3a70?style=for-the-badge&logo=wayland&logoColor=e8d8ff&labelColor=110d1a" alt="Wayland compositor">
   <img src="https://img.shields.io/badge/Noctalia-shell-4c3a70?style=for-the-badge&labelColor=110d1a" alt="Noctalia shell">
@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/Zed-editor-4c3a70?style=for-the-badge&logo=zedindustries&logoColor=e8d8ff&labelColor=110d1a" alt="Zed editor">
 </p>
 
-Personal NixOS flake for **voidinator**, a Dell Latitude 3420. One host, one user, one `flake.lock`: NixOS 26.11 on stable nixpkgs, Hyprland 0.57.2 in Lua, Home Manager on `release-26.11`, and a slightly unreasonable amount of care put into a purple terminal.
+Personal NixOS flake for **voidinator**, a Dell Latitude 3420. One host, one user, one `flake.lock`: NixOS 26.11 on stable nixpkgs, Hyprland in Lua, Home Manager on `release-26.11`, and a slightly unreasonable amount of care put into a purple terminal.
 
 ---
 
@@ -62,7 +62,7 @@ Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https
 ### Declarative desktop
 
 - **NixOS 26.11 (Zokor)** — stable `nixpkgs` and Home Manager `release-26.11` pinned in `flake.nix`; a separate `nixpkgs-unstable` input feeds newer toys like Noctalia and OpenCode Desktop.
-- **Hyprland 0.57.2 in Lua** — monitors, smooth curves and springs, dwindle layout, binds, and window rules live in `home/hyprland/hyprland.lua`, ending with `require("noctalia").apply_theme()` so Noctalia's color templates reach the compositor.
+- **Hyprland in Lua** — monitors, smooth curves and springs, dwindle layout, binds, and window rules live in `home/hyprland/hyprland.lua`, ending with `require("noctalia").apply_theme()` so Noctalia's color templates reach the compositor.
 - **Noctalia shell** — bar, launcher, control center, notifications, wallpaper, weather, and the `noctalia/screen_recorder` plugin.
 - **Terminal that matches** — Kitty with GeistMono Nerd Font, AMOLED-black background, 75% opacity, and the LILAC 16-color palette; Fish starts clean with `pfetch`; Starship adds git, language, time, and command-duration segments.
 - **Toggleable screen shader** — `home/hyprland/screen-tune.glsl` gives the whole display a gentle **×1.10 saturation** and **×1.05 contrast** nudge. `SUPER + SHIFT + C` flips `decoration.screen_shader` at runtime.
