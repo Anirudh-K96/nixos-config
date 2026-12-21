@@ -7,7 +7,6 @@
     neovim
     wget
     git
-    sassc
     gcc
     clang-tools
     powertop
