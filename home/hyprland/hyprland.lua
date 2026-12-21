@@ -114,13 +114,9 @@ hl.config({
 
 -- Smooth bezier curves
 hl.curve("mySmooth", { type = "bezier", points = { { 0.25, 0.1 }, { 0.25, 1 } } })
-hl.curve("mySnappy", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } } })
-hl.curve("myWinIn", { type = "bezier", points = { { 0.15, 1.1 }, { 0.35, 1 } } })
-hl.curve("myWinOut", { type = "bezier", points = { { 0.5, 0 }, { 0.75, 0.75 } } })
-hl.curve("mySlide", { type = "bezier", points = { { 0.45, 0 }, { 0.55, 1 } } })
 
 -- Smooth spring
--- Gentle spring
+-- Snappy spring
 hl.curve("mySpring", { type = "spring", mass = 1, stiffness = 350, damping = 24 })
 
 hl.animation({ leaf = "global", enabled = true, speed = 7, bezier = "default" })
