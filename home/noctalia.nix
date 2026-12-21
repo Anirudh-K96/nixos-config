@@ -16,8 +16,10 @@
 
       theme = {
         mode = "dark";
-        source = "builtin";
-        builtin = "Catppuccin";
+        source = "custom";
+        custom_palette = "Lilac AMOLED";
+        builtin = "Noctalia";
+        wallpaper_scheme = "m3-rainbow";
       };
 
       wallpaper = {
@@ -29,5 +31,7 @@
         enabled = [ "noctalia/screen_recorder" ];
       };
     };
+
+    customPalettes."Lilac AMOLED" = builtins.fromJSON (builtins.readFile ./lilac-amoled-palette.json);
   };
 }

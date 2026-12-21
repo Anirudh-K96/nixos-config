@@ -51,7 +51,7 @@ One 1366×768 panel, Intel integrated graphics, and just enough compositor effec
 
 ## LILAC
 
-Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https://github.com/noctalia-dev/noctalia) community palette built around near-black surfaces, soft lilacs, one rose accent, and a little mint. It shows up across the screenshots, Kitty's 16-color scheme in `home/kitty.nix`, and the Starship prompt in `home/starship.nix`.
+Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https://github.com/noctalia-dev/noctalia) palette declared via Home Manager in `home/noctalia.nix` and built around near-black surfaces, soft lilacs, one rose accent, and a little mint. It shows up across the screenshots, Kitty's 16-color scheme in `home/kitty.nix`, and the Starship prompt in `home/starship.nix`.
 
 <p align="center">
   <img src="assets/palette.svg" alt="LILAC palette swatches: #000000 base, #110D1A surface, #4C3A70 overlay, #B58FFF iris, #D8B4FF lilac, #E0C1FF rose, #C79AFF subtle, #E8D8FF foreground, #FF6F9B love, #A8E6CF mint" width="100%">
