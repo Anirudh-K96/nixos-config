@@ -14,8 +14,6 @@
     HandleLidSwitch = "suspend-then-hibernate";
     HandleLidSwitchDocked = "suspend-then-hibernate";
     HandleLidSwitchExternalPower = "suspend-then-hibernate";
-    IdleAction = "hibernate";
-    IdleActionSec = "5min";
   };
 
   systemd.sleep.settings.Sleep = {

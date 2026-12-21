@@ -76,7 +76,7 @@ Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https
 ### Laptop manners
 
 - **Hardware** — Dell Latitude 3420 with Intel integrated graphics and Intel media/VA-API drivers.
-- **Power** — suspends on lid close then hibernates after 2 minutes asleep, and hibernates after 5 minutes idle; `power-profiles-daemon` and `upower`.
+- **Power** — suspends on lid close then hibernates after 2 minutes asleep; `power-profiles-daemon` and `upower`.
 - **Small details** — `keyd` maps Right Shift to `/`, Bluetooth via `blueman`, NetworkManager with Wi-Fi powersave, ModemManager off, and GRUB wearing `grub-of-tsushima-black`.
 
 ## Repo map
