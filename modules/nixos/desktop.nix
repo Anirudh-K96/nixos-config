@@ -1,5 +1,5 @@
 # Desktop environment, display manager, Hyprland, and fonts.
-{ pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
   # --- Display manager ---
@@ -27,6 +27,9 @@
   security.rtkit.enable = true;
 
   # --- XDG Desktop Portal ---
+  xdg.portal.extraPortals = [
+    pkgs-unstable.luciole
+  ];
   xdg.portal.config.hyprland = {
     default = [
       "hyprland"
