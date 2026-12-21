@@ -51,7 +51,7 @@ One 1366×768 panel, Intel integrated graphics, and just enough compositor effec
 
 ## LILAC
 
-Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https://github.com/noctalia-dev/noctalia-shell) community palette built around near-black surfaces, soft lilacs, one rose accent, and a little mint. It shows up across the screenshots, Kitty's 16-color scheme in `home/kitty.nix`, and the Starship prompt in `home/starship.nix`.
+Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https://github.com/noctalia-dev/noctalia) community palette built around near-black surfaces, soft lilacs, one rose accent, and a little mint. It shows up across the screenshots, Kitty's 16-color scheme in `home/kitty.nix`, and the Starship prompt in `home/starship.nix`.
 
 <p align="center">
   <img src="assets/palette.svg" alt="LILAC palette swatches: #000000 base, #110D1A surface, #4C3A70 overlay, #B58FFF iris, #D8B4FF lilac, #E0C1FF rose, #C79AFF subtle, #E8D8FF foreground, #FF6F9B love, #A8E6CF mint" width="100%">
@@ -75,16 +75,20 @@ Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https
 
 ### Laptop manners
 
-- **Hardware** — Dell Latitude 3420 with Intel integrated graphics, Intel media/VA-API drivers, and `i915.enable_fbc=1`, `i915.enable_psr=1`, `i915.enable_dc=-1`.
-- **Power** — hibernates on lid close or after 5 minutes idle; `power-profiles-daemon`, `upower`, and the `powersave` CPU governor.
+- **Hardware** — Dell Latitude 3420 with Intel integrated graphics and Intel media/VA-API drivers.
+- **Power** — suspends on lid close then hibernates after 2 minutes asleep, and hibernates after 5 minutes idle; `power-profiles-daemon` and `upower`.
 - **Small details** — `keyd` maps Right Shift to `/`, Bluetooth via `blueman`, NetworkManager with Wi-Fi powersave, ModemManager off, and GRUB wearing `grub-of-tsushima-black`.
 
 ## Repo map
 
 ```text
 .
+├── AGENTS.md                  # repo conventions for coding agents
+├── opencode.jsonc             # OpenCode configuration
 ├── flake.nix                  # NixOS 26.11, unstable, Home Manager, Zen, Spicetify, Noctalia
 ├── flake.lock
+├── scripts/
+│   └── openrouter-refresh.py
 ├── hosts/
 │   └── voidinator/            # host entrypoint + hardware-configuration.nix
 ├── modules/nixos/             # boot, power, graphics, networking, desktop, services...
@@ -138,6 +142,7 @@ Inside Fish there are a few small conveniences:
 | `rebuild` | `sudo nixos-rebuild switch --flake /etc/nixos/#voidinator` |
 | `update` | `cd /etc/nixos`, `nix flake update`, then `rebuild` |
 | `refresh-icons` | Rebuilds the GTK hicolor icon cache after icon changes |
+| `sync` | Stages, commits, and pushes all changes in `/etc/nixos` |
 
 > [!WARNING]
 > **This is a personal config, not a distribution.** Change the hostname, user, `hardware-configuration.nix`, and the resume UUID/kernel parameters in `modules/nixos/boot.nix` before switching your own machine — other laptops have opinions about `stateVersion` and swap.
