@@ -20,7 +20,4 @@
 
   # --- Kernel parameters ---
   boot.resumeDevice = "/dev/disk/by-uuid/2873b7f2-11b3-454c-8811-d2e264479a81";
-  boot.kernelParams = [
-    "resume=UUID=2873b7f2-11b3-454c-8811-d2e264479a81"
-  ];
 }
