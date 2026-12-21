@@ -362,4 +362,6 @@ hl.window_rule({
 
 -- For Noctalia Color templates
 package.path = os.getenv("HOME") .. "/.config/hypr/?.lua;" .. package.path
-require("noctalia").apply_theme()
+pcall(function()
+    require("noctalia").apply_theme()
+end)
