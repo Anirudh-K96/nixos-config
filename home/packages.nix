@@ -24,5 +24,6 @@
     pkgs-unstable.luciole
     kicad
     mpv
+    playerctl
   ];
 }
