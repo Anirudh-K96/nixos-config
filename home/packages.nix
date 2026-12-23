@@ -25,5 +25,6 @@
     kicad
     mpv
     playerctl
+    fetch
   ];
 }

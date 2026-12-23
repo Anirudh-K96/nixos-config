@@ -77,7 +77,8 @@ Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https
 
 - **Hardware** — Dell Latitude 3420 with Intel integrated graphics and Intel media/VA-API drivers.
 - **Power** — suspends on lid close then hibernates after 2 minutes asleep; `power-profiles-daemon` and `upower`.
-- **Small details** — `keyd` maps Right Shift to `/`, Bluetooth via `blueman`, NetworkManager with Wi-Fi powersave, ModemManager off, and GRUB wearing `grub-of-tsushima-black`.
+- **Small details** — `keyd` maps Right Shift to `/`, Bluetooth via `blueman`, NetworkManager with Wi-Fi powersave, and ModemManager off.
+- **Boot** — Limine as the UEFI bootloader with Secure Boot signing via `sbctl`, `/boot` on a dedicated FAT32 ESP, and a Windows Boot Manager chainload entry.
 
 ## Repo map
 
@@ -105,8 +106,6 @@ Not Catppuccin Mocha in a trench coat — **LILAC** is a custom [Noctalia](https
 │   ├── git.nix
 │   ├── packages.nix
 │   └── default.nix
-├── themes/
-│   └── grub-of-tsushima-black/
 └── assets/                    # animated hero, palette strip, logo, screenshots
 ```
 

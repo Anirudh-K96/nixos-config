@@ -1,2 +1,11 @@
+# Nix build links
 result
 result-*
+
+# Keys, recovery archives, and secrets
+*.age
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/

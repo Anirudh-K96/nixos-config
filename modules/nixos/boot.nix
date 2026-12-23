@@ -7,6 +7,7 @@
     limine = {
       enable = true;
       efiSupport = true;
+      secureBoot.enable = true;
       maxGenerations = 5;
       extraEntries = ''
         /Windows
@@ -20,7 +21,7 @@
     };
   };
 
-  # --- Boot filesystem (p4, future FAT32 ESP) ---
+  # --- Boot filesystem (p4, FAT32 ESP) ---
   fileSystems."/boot".device =
     lib.mkForce "/dev/disk/by-partuuid/63ff4491-3bff-4706-89f8-1136702d01e6";
   fileSystems."/boot".fsType = lib.mkForce "vfat";
