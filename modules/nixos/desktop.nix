@@ -26,6 +26,10 @@
   };
   security.rtkit.enable = true;
 
+  # --- Removable drives ---
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+
   # --- XDG Desktop Portal ---
   xdg.portal.extraPortals = [
     pkgs-unstable.luciole
