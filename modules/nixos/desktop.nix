@@ -7,12 +7,19 @@
     enable = true;
     settings = {
       animate = true;
-      animation = 1;
+      animation = "dur_file";
       bigclock = true;
+      dur_file_path = "/etc/ly/blackhole.dur";
+      dur_offset_alignment = "center";
+      dur_x_offset = 0;
+      dur_y_offset = 0;
       hide_key_hints = true;
       load = true;
     };
   };
+
+  # --- Ly animation ---
+  environment.etc."ly/blackhole.dur".source = ../../assets/ly-blackhole-minimal.dur;
 
   # --- Hyprland ---
   programs.hyprland.enable = true;
