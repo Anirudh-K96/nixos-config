@@ -1,6 +1,13 @@
 # Desktop environment, display manager, Hyprland, and fonts.
 { pkgs, pkgs-unstable, ... }:
 
+let
+  # Cozette 6x13 keeps the 170x48 animation fitting the 1366x768 console.
+  # nixpkgs leaves U+2800 out of its codepoint set, so add it explicitly.
+  consoleFont = pkgs.cozette.override {
+    codepoints = [ "U+2800" ] ++ import (pkgs.path + "/pkgs/by-name/co/cozette/default-codepoints.nix");
+  };
+in
 {
   # --- Display manager ---
   services.displayManager.ly = {
@@ -19,7 +26,11 @@
   };
 
   # --- Ly animation ---
-  environment.etc."ly/blackhole.dur".source = ../../assets/ly-blackhole-minimal.dur;
+  environment.etc."ly/blackhole.dur".source = ../../assets/lilac-blackhole-braille-balanced.dur;
+
+  # --- Console font ---
+  console.packages = [ consoleFont ];
+  console.font = "${consoleFont}/share/consolefonts/cozette6x13.psfu";
 
   # --- Hyprland ---
   programs.hyprland.enable = true;
