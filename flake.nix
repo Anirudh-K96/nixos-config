@@ -38,11 +38,16 @@
       };
     in
     {
+      checks.${system}.ly-dur-format = import ./checks/ly-dur-format.nix {
+        pkgs = nixpkgs.legacyPackages.${system};
+        asset = ./assets/lilac-blackhole-braille-balanced.dur;
+      };
+
       nixosConfigurations.voidinator = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs pkgs-unstable;
         };
-        modules = [ ./hosts/voidinator ];
+        modules = [ ./hosts/voidinator ./modules/nixos/ly.nix ];
       };
     };
 }
