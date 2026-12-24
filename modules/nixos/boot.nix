@@ -14,6 +14,17 @@
           protocol: efi
           path: guid(c7882bee-5fea-4762-a523-ae5415e0f310):/EFI/Microsoft/Boot/bootmgfw.efi
       '';
+      style = {
+        wallpapers = [ ../../assets/limine.jpg ];
+        wallpaperStyle = "stretched";
+        interface.branding = "voidinator";
+        graphicalTerminal = {
+          palette = "000000;ff6f9b;a8e6cf;d8b4ff;b58fff;c79aff;e0c1ff;e8d8ff";
+          brightPalette = "4c3a70;ff8cb3;b8f0d8;e6d1ff;c9a8ff;d4b8ff;f0e0ff;f5f0ff";
+          foreground = "e8d8ff";
+          background = "80000000";
+        };
+      };
     };
     efi = {
       canTouchEfiVariables = true;
