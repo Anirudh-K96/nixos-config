@@ -7,18 +7,18 @@ Personal NixOS flake for **voidinator**: NixOS 26.11, Hyprland in Lua, Home Mana
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshots/desktop.jpg" alt="Hyprland desktop with Noctalia bar and wallpaper" width="100%">
-      <br><sub>quiet · desktop and Noctalia bar</sub>
+      <img src="assets/screenshots/desktop.jpg" alt="Hyprland desktop with LILAC-noctalia bar and customized wallpaper" width="100%">
+      <br><sub>quiet · desktop environment with Noctalia bar</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshots/workflow.jpg" alt="Tiled Hyprland desktop with Kitty, Zed, and OpenCode Desktop" width="100%">
-      <br><sub>in use · Kitty, Zed, OpenCode Desktop</sub>
+      <img src="assets/screenshots/workflow.jpg" alt="Tiled layout with Kitty, Zed and OpenCode Desktop" width="100%">
+      <br><sub>in use · multi-window tiled setup</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="assets/screenshots/terminal.png" alt="Fastfetch in Kitty" width="56%">
-      <br><sub>fastfetch · NixOS 26.11 in AMOLED black and LILAC</sub>
+      <img src="assets/screenshots/terminal.png" alt="Kitty terminal with fastfetch and LILAC palette" width="56%">
+      <br><sub>fastfetch · NixOS 26.11 AMOLED + LILAC theme</sub>
     </td>
   </tr>
 </table>
