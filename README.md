@@ -141,6 +141,4 @@ nix fmt
 nix flake check
 nixos-rebuild build --flake .#voidinator   # build only
 sudo nixos-rebuild switch --flake .#voidinator
-```
 
-[![GitHub](https://img.shields.io/badge/Anirudh-K96/nixos-config-4c3a70?style=flat-square&labelColor=110d1a)](https://github.com/Anirudh-K96/nixos-config)
