@@ -39,6 +39,8 @@
       };
     in
     {
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+
       checks.${system}.ly-dur-format = import ./checks/ly-dur-format.nix {
         pkgs = nixpkgs.legacyPackages.${system};
         asset = ./assets/lilac-blackhole-braille-balanced.dur;
