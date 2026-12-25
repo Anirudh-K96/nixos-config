@@ -22,6 +22,7 @@
     ./zed.nix
     ./vesktop
     ./obsidian.nix
+    ./luciole
     ./packages.nix
   ];
 
