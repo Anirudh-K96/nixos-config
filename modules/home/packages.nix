@@ -26,5 +26,6 @@
     mpv
     playerctl
     fetch
+    antigravity
   ];
 }

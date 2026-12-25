@@ -23,4 +23,10 @@
 
   # --- Ly animation ---
   environment.etc."ly/blackhole.dur".source = ../../assets/lilac-blackhole-braille-balanced.dur;
+
+  # --- GNOME keyring ---
+  services.gnome.gnome-keyring.enable = true;
+
+  # --- Ly GNOME keyring PAM service ---
+  security.pam.services.ly.enableGnomeKeyring = true;
 }
