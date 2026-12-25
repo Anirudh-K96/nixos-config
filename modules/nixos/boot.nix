@@ -1,5 +1,5 @@
-# Bootloader, swap resume, and kernel parameters.
-{ lib, ... }:
+# Bootloader and kernel parameters.
+{ ... }:
 
 {
   # --- Limine ---
@@ -7,13 +7,7 @@
     limine = {
       enable = true;
       efiSupport = true;
-      secureBoot.enable = true;
       maxGenerations = 5;
-      extraEntries = ''
-        /Windows
-          protocol: efi
-          path: guid(c7882bee-5fea-4762-a523-ae5415e0f310):/EFI/Microsoft/Boot/bootmgfw.efi
-      '';
       style = {
         wallpapers = [ ../../assets/limine.jpg ];
         wallpaperStyle = "stretched";
@@ -37,16 +31,4 @@
       efiSysMountPoint = "/boot";
     };
   };
-
-  # --- Boot filesystem (p4, FAT32 ESP) ---
-  fileSystems."/boot".device =
-    lib.mkForce "/dev/disk/by-partuuid/63ff4491-3bff-4706-89f8-1136702d01e6";
-  fileSystems."/boot".fsType = lib.mkForce "vfat";
-  fileSystems."/boot".options = lib.mkForce [ "umask=0077" ];
-
-  # --- Windows ESP (p1, left unmounted) ---
-  fileSystems."/boot/efi".enable = false;
-
-  # --- Kernel parameters ---
-  boot.resumeDevice = "/dev/disk/by-uuid/2873b7f2-11b3-454c-8811-d2e264479a81";
 }

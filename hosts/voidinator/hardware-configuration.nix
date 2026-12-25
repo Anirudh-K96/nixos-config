@@ -33,12 +33,7 @@
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/e2e1d545-ee8d-4b47-909c-659780639402";
-    fsType = "ext4";
-  };
-
-  fileSystems."/boot/efi" = {
-    device = "/dev/disk/by-uuid/0619-4D16";
+    device = "/dev/disk/by-partuuid/63ff4491-3bff-4706-89f8-1136702d01e6";
     fsType = "vfat";
     options = [ "umask=0077" ];
   };
