@@ -19,6 +19,7 @@
     ./zen-browser.nix
     ./git.nix
     ./nvim
+    ./zed.nix
     ./packages.nix
   ];
 
