@@ -11,18 +11,18 @@ Personal NixOS flake for **voidinator**: NixOS 26.11, Hyprland in Lua, Home Mana
       <br><sub>quiet · desktop environment with Noctalia bar</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/limine.jpg" alt="Limine boot loader — LILAC theme and transparent terminal" width="100%">
-      <br><sub>boot · LILAC palette 16:9</sub>
+      <img src="assets/limine.jpg" alt="Limine boot loader — LILAC theme, transparent terminal and NixOS logo" width="100%">
+      <br><sub>boot · LILAC palette 16:9 resolution</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshots/terminal.png" alt="Kitty terminal with fastfetch and LILAC palette" width="56%">
-      <br><sub>fastfetch · NixOS 26.11 AMOLED + LILAC theme</sub>
+      <img src="assets/screenshots/terminal.png" alt="Kitty terminal running fastfetch with LILAC color palette" width="56%">
+      <br><sub>fastfetch · NixOS 26.11 AMOLED black + LILAC accents</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshots/ly_display.jpg" alt="Noctalia display manager — LILAC bar on Hyprland" width="56%">
-      <br><sub>display · Noctalia bar & LILAC palette</sub>
+      <img src="assets/screenshots/ly_display.jpg" alt="Noctalia display manager showing LILAC palette on Hyprland" width="56%">
+      <br><sub>display · Noctalia bar with LILAC window controls</sub>
     </td>
   </tr>
 </table>
