@@ -42,7 +42,7 @@ Personal NixOS flake for **voidinator**: NixOS 26.11, Hyprland in Lua, Home Mana
 └── flake.lock
 ```
 
-The username is declared once as `username` in `flake.nix` and passed to both NixOS and Home Manager. Hyprland's Lua config is `modules/home/hyprland/hyprland.lua`.
+The username, git name and git email are declared once in `flake.nix` and passed to NixOS and Home Manager. Hyprland's Lua config is `modules/home/hyprland/hyprland.lua`.
 
 ## Another machine
 
@@ -67,7 +67,7 @@ The username is declared once as `username` in `flake.nix` and passed to both Ni
 
 3. **Change host settings** in `hosts/<host>/default.nix`: hostname, timezone, `system.stateVersion`, resume UUID, GPU bus IDs from `lspci` (`PCI:bus:device:function`), and the Limine Windows entry (remove it if not dual-booting). Also set `home.stateVersion` in `modules/home/default.nix`.
 
-4. **Change your identity**: `username` in `flake.nix` and git `user.name` / `user.email` in `modules/home/git.nix`.
+4. **Change your identity**: `username`, `gitName` and `gitEmail` in `flake.nix`.
 
 5. **Check monitors and input** in `modules/home/hyprland/hyprland.lua` (output, mode, scale, monitor-specific rules).
 

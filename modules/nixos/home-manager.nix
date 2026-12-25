@@ -3,6 +3,8 @@
   inputs,
   pkgs-unstable,
   username,
+  gitName,
+  gitEmail,
   ...
 }:
 
@@ -13,7 +15,15 @@
 
   # --- Home Manager ---
   home-manager = {
-    extraSpecialArgs = { inherit inputs pkgs-unstable username; };
+    extraSpecialArgs = {
+      inherit
+        inputs
+        pkgs-unstable
+        username
+        gitName
+        gitEmail
+        ;
+    };
     useGlobalPkgs = true;
     useUserPackages = true;
     users.${username} = import ../home;

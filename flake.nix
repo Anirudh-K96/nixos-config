@@ -32,7 +32,10 @@
     }@inputs:
     let
       system = "x86_64-linux";
+      # --- Personal identity (edit for a new user) ---
       username = "anirudh";
+      gitName = "Anirudh-K96";
+      gitEmail = "anirudh.kosgi@gmail.com";
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
@@ -48,7 +51,13 @@
 
       nixosConfigurations.voidinator = nixpkgs.lib.nixosSystem {
         specialArgs = {
-          inherit inputs pkgs-unstable username;
+          inherit
+            inputs
+            pkgs-unstable
+            username
+            gitName
+            gitEmail
+            ;
         };
         modules = [ ./hosts/voidinator ];
       };

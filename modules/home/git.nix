@@ -1,13 +1,13 @@
 # Git and GitHub CLI configuration.
-{ ... }:
+{ gitName, gitEmail, ... }:
 
 {
   # --- Git ---
   programs.git = {
     enable = true;
     settings = {
-      user.name = "Anirudh-K96";
-      user.email = "anirudh.kosgi@gmail.com";
+      user.name = gitName;
+      user.email = gitEmail;
       init.defaultBranch = "main";
     };
   };
