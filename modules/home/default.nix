@@ -18,6 +18,7 @@
     ./hyprland
     ./zen-browser.nix
     ./git.nix
+    ./nvim
     ./packages.nix
   ];
 
