@@ -26,8 +26,9 @@
     mpv
     playerctl
     fetch
-    antigravity
+    antigravity-ide
     cava
+    opencode-desktop
     tela-icon-theme
   ];
 }

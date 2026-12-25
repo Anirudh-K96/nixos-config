@@ -19,6 +19,6 @@
       done
     '')
     libnotify
-    pkgs-unstable.opencode-desktop
+
   ];
 }
