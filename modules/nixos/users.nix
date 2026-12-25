@@ -1,9 +1,9 @@
 # User account definition.
-{ pkgs, ... }:
+{ pkgs, username, ... }:
 
 {
   # --- User account ---
-  users.users.anirudh = {
+  users.users.${username} = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     shell = pkgs.fish;

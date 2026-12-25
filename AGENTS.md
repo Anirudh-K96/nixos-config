@@ -2,8 +2,8 @@
 
 ## Layout
 - Flake, host `voidinator`. Hosts: hosts/voidinator/. NixOS modules: modules/nixos/.
-  Home Manager (user anirudh): home/.
-- Hyprland (Lua) config: home/hyprland/hyprland.lua, loaded by Home Manager.
+  Home Manager (username in flake.nix): modules/home/.
+- Hyprland (Lua) config: modules/home/hyprland/hyprland.lua, loaded by Home Manager.
   There is no /etc/hypr and no HYPRLAND_CONFIG variable.
 
 ## Workflow after any change

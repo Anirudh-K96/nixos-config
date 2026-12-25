@@ -3,6 +3,7 @@
   config,
   inputs,
   pkgs,
+  username,
   ...
 }:
 
@@ -21,8 +22,8 @@
   ];
 
   # --- Home identity ---
-  home.username = "anirudh";
-  home.homeDirectory = "/home/anirudh";
+  home.username = username;
+  home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.05";
 
   # --- GTK ---

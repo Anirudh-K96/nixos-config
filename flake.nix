@@ -32,6 +32,7 @@
     }@inputs:
     let
       system = "x86_64-linux";
+      username = "anirudh";
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
@@ -45,7 +46,7 @@
 
       nixosConfigurations.voidinator = nixpkgs.lib.nixosSystem {
         specialArgs = {
-          inherit inputs pkgs-unstable;
+          inherit inputs pkgs-unstable username;
         };
         modules = [ ./hosts/voidinator ];
       };

@@ -1,5 +1,10 @@
 # NixOS Home Manager integration.
-{ inputs, pkgs-unstable, ... }:
+{
+  inputs,
+  pkgs-unstable,
+  username,
+  ...
+}:
 
 {
   imports = [
@@ -8,9 +13,9 @@
 
   # --- Home Manager ---
   home-manager = {
-    extraSpecialArgs = { inherit inputs pkgs-unstable; };
+    extraSpecialArgs = { inherit inputs pkgs-unstable username; };
     useGlobalPkgs = true;
     useUserPackages = true;
-    users.anirudh = import ../../home;
+    users.${username} = import ../home;
   };
 }

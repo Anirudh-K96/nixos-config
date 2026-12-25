@@ -9,6 +9,11 @@
     ./power.nix
     ./graphics.nix
     ./networking.nix
+    ./login.nix
+    ./console.nix
+    ./audio.nix
+    ./portals.nix
+    ./fonts.nix
     ./desktop.nix
     ./services.nix
     ./programs.nix
