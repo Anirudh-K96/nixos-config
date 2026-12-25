@@ -31,8 +31,8 @@ Personal NixOS flake for **voidinator**: NixOS 26.11, Hyprland in Lua, Home Mana
 
 ```text
 .
-├── flake.nix                  # inputs, username, formatter, ly check, hosts
-├── hosts/voidinator/          # host identity, hardware, boot, GPU bus IDs
+├── flake.nix                  # inputs, identity, formatter, ly check, hosts
+├── hosts/voidinator/          # host identity, hardware, boot, graphics
 ├── modules/nixos/             # NixOS modules, one concern per file
 ├── modules/home/              # Home Manager modules and Hyprland config
 ├── checks/                    # Ly .dur format check
@@ -65,11 +65,13 @@ The username, git name and git email are declared once in `flake.nix` and passed
 
    Set the real disk IDs in `hosts/<host>/hardware-configuration.nix` and `hosts/<host>/default.nix` (`boot.resumeDevice`). This repo puts the FAT32 ESP at `/boot`; adjust `boot.loader.efi.efiSysMountPoint` in `modules/nixos/boot.nix` and the `/boot` filesystem entry if your ESP lives elsewhere.
 
-3. **Change host settings** in `hosts/<host>/default.nix`: hostname, timezone, `system.stateVersion`, resume UUID, GPU bus IDs from `lspci` (`PCI:bus:device:function`), and the Limine Windows entry (remove it if not dual-booting). Also set `home.stateVersion` in `modules/home/default.nix`.
+3. **Change host settings** in `hosts/<host>/default.nix`: hostname, timezone, `system.stateVersion`, resume UUID, and the Limine Windows entry (remove it if not dual-booting). Change GPU bus IDs and host-specific graphics settings in `hosts/<host>/graphics.nix` (the NVIDIA/Intel setup only applies to `voidinator`; adjust or remove it for different hardware). Also set `home.stateVersion` in `modules/home/default.nix`.
 
 4. **Change your identity**: `username`, `gitName` and `gitEmail` in `flake.nix`.
 
 5. **Check monitors and input** in `modules/home/hyprland/hyprland.lua` (output, mode, scale, monitor-specific rules).
+
+   Noctalia's saved widgets in `modules/home/noctalia/settings.toml` are monitor-bound: desktop weather/audio visualizer and the lockscreen clock target `eDP-1`, and the saved login boxes target `eDP-1` and `HDMI-A-1`. On outputs with other connector names those saved entries stay hidden but retained, while Noctalia creates a default login box on each connected monitor. Adjust widget outputs in Noctalia settings if you want the layout on another monitor.
 
 6. **Start with Secure Boot disabled**: set `boot.loader.limine.secureBoot.enable = false;` in `hosts/<host>/default.nix` until the first boot works. Then:
 
@@ -79,6 +81,12 @@ The username, git name and git email are declared once in `flake.nix` and passed
    nix flake check
    sudo nixos-rebuild switch --flake .#<host>
    ```
+
+### Art and first-run downloads
+
+- `assets/lilac-blackhole-braille-balanced.dur` (Ly login animation) is built for 1366x768 displays.
+- `assets/limine.jpg` (Limine boot art) is 16:9.
+- Noctalia community templates (`spicetify`, `neovim`, `obsidian`, `zed`, `discord`, `hyprtoolkit`) and the `noctalia/screen_recorder` plugin download from the network on first run, so first login needs internet. `shell.offline_mode = true` prevents these downloads.
 
 ### Enabling Secure Boot
 
