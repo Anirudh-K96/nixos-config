@@ -20,6 +20,7 @@
     ./git.nix
     ./nvim
     ./zed.nix
+    ./vesktop
     ./packages.nix
   ];
 
