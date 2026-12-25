@@ -40,6 +40,10 @@
       name = config.programs.noctalia.settings.shell.font_family;
       size = 11;
     };
+    iconTheme = {
+      package = pkgs.tela-icon-theme;
+      name = "Tela";
+    };
   };
 
   # --- Pointer cursor ---

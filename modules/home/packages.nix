@@ -27,5 +27,7 @@
     playerctl
     fetch
     antigravity
+    cava
+    tela-icon-theme
   ];
 }
