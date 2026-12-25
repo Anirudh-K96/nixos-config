@@ -14,7 +14,7 @@
     ./starship.nix
     ./spicetify.nix
     ./kitty.nix
-    ./noctalia.nix
+    ./noctalia
     ./hyprland
     ./zen-browser.nix
     ./git.nix

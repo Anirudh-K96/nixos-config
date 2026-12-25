@@ -1,6 +1,14 @@
 # Noctalia shell configuration.
-{ inputs, pkgs-unstable, ... }:
+{
+  inputs,
+  lib,
+  pkgs-unstable,
+  ...
+}:
 
+let
+  tomlSettings = builtins.fromTOML (builtins.readFile ./settings.toml);
+in
 {
   imports = [
     inputs.noctalia.homeModules.default
@@ -11,7 +19,7 @@
     enable = true;
     package = pkgs-unstable.noctalia;
 
-    settings = {
+    settings = lib.recursiveUpdate tomlSettings {
       shell.font_family = "Adwaita Sans";
 
       theme = {
@@ -29,6 +37,12 @@
 
       plugins = {
         enabled = [ "noctalia/screen_recorder" ];
+      };
+
+      widget = {
+        Logo.custom_image = "${pkgs-unstable.noctalia}/share/noctalia/assets/images/distros/nixos.svg";
+        control-center.custom_image = "${../../../assets/noctalia/NixOS.svg}";
+        launcher.custom_image = "${pkgs-unstable.noctalia}/share/noctalia/assets/images/distros/nixos.svg";
       };
     };
 
