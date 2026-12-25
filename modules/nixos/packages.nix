@@ -18,9 +18,6 @@
         ln -s ${pkgs.zed-editor}/share/icons/hicolor/512x512/apps/zed.png $out/share/icons/hicolor/$size/apps/zed.png
       done
     '')
-    vulkan-tools
-    mesa-demos
-    libva-utils
     libnotify
     pkgs-unstable.opencode-desktop
   ];
