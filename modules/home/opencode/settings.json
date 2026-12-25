@@ -1,0 +1,225 @@
+{
+   "formatter" : true,
+   "lsp" : true,
+   "mcp" : {
+      "servers" : {
+         "mcp-nixos" : {
+            "command" : [
+               "nix",
+               "run",
+               "github:utensils/mcp-nixos",
+               "--"
+            ],
+            "timeout" : {
+               "catalog" : 120000,
+               "execution" : 120000
+            },
+            "type" : "local"
+         }
+      }
+   },
+   "permissions" : [
+      {
+         "action" : "read",
+         "effect" : "allow",
+         "resource" : "*"
+      },
+      {
+         "action" : "edit",
+         "effect" : "ask",
+         "resource" : "*"
+      },
+      {
+         "action" : "external_directory",
+         "effect" : "allow",
+         "resource" : "*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "ask",
+         "resource" : "*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "git status"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "git status *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "git diff"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "git diff *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "git log"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "git log *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nix flake check"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nix flake check *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nix eval"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nix eval *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nixos-rebuild build"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nixos-rebuild build *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nixos-rebuild * build*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nixos-rebuild dry-build"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nixos-rebuild dry-build *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nixos-rebuild * dry-build*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nvd"
+      },
+      {
+         "action" : "shell",
+         "effect" : "allow",
+         "resource" : "nvd *"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nixos-rebuild switch*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nixos-rebuild boot*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nixos-rebuild test*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nixos-rebuild * switch*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nixos-rebuild * boot*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nixos-rebuild * test*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nix-collect-garbage*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*nix-env*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*rm -rf*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*rm -fr*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*git push *--force*"
+      },
+      {
+         "action" : "shell",
+         "effect" : "deny",
+         "resource" : "*git push *-f*"
+      }
+   ],
+   "policies" : [
+      {
+         "action" : "provider.use",
+         "effect" : "deny",
+         "resource" : "*"
+      },
+      {
+         "action" : "provider.use",
+         "effect" : "allow",
+         "resource" : "openrouter"
+      },
+      {
+         "action" : "provider.use",
+         "effect" : "allow",
+         "resource" : "opencode"
+      },
+      {
+         "action" : "provider.use",
+         "effect" : "allow",
+         "resource" : "opencode-go"
+      }
+   ],
+   "references" : {
+      "hyprland-wiki" : {
+         "description" : "Official Hyprland wiki reference for compositor configuration syntax and options.",
+         "repository" : "hyprwm/hyprland-wiki"
+      },
+      "noctalia-shell" : {
+         "description" : "Noctalia shell source and documentation for configuring the user's desktop shell.",
+         "repository" : "noctalia-dev/noctalia-shell"
+      }
+   }
+}

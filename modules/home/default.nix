@@ -23,6 +23,7 @@
     ./vesktop
     ./obsidian.nix
     ./luciole
+    ./opencode
     ./packages.nix
   ];
 
