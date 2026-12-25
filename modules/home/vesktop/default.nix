@@ -43,7 +43,6 @@
     vencord = {
       # Noctalia owns vesktop/themes/noctalia.theme.css; only declare used custom theme.
       themes.tokyo-night = ./tokyo-night.css;
-      extraQuickCss = "https://raw.githubusercontent.com/Dyzean/Tokyo-Night/main/tokyo-night.theme.css";
 
       settings = {
         autoUpdate = true;

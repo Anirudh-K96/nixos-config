@@ -46,43 +46,69 @@ The username, git name and git email are declared once in `flake.nix` and passed
 
 ## Another machine
 
-1. **Copy the host folder** and point the flake at it:
+**Important**: GTK theme, Qt theming and most Zen preferences and extensions are not declared in this config. The setup has not been tested with a fresh user or a clean install.
 
+### Fresh install from the NixOS installer
+
+1. **Partition and mount**: boot a NixOS live medium, partition the disk, and mount at `/mnt`:
    ```bash
-   git clone https://github.com/Anirudh-K96/nixos-config.git /etc/nixos
-   cd /etc/nixos
-   cp -r hosts/voidinator hosts/<host>
-   ```
-
-   In `flake.nix`, set `username` and add a `nixosConfigurations.<host>` entry whose `modules = [ ./hosts/<host> ];` (the existing `voidinator` attribute shows the shape). The Fish `rebuild`/`update` aliases use `networking.hostName` automatically.
-
-2. **Generate `hardware-configuration.nix`** for the new machine:
-
-   ```bash
+   # Example: create EFI (512M) and root partitions
+   sudo fdisk /dev/sdX
+   sudo mkfs.fat -F32 /dev/sdX1
+   sudo mount /dev/sdX2 /mnt
    sudo nixos-generate-config --root /mnt
-   cp /mnt/etc/nixos/hardware-configuration.nix hosts/<host>/hardware-configuration.nix
    ```
 
-   Set the real disk IDs in `hosts/<host>/hardware-configuration.nix` and `hosts/<host>/default.nix` (`boot.resumeDevice`). This repo puts the FAT32 ESP at `/boot`; adjust `boot.loader.efi.efiSysMountPoint` in `modules/nixos/boot.nix` and the `/boot` filesystem entry if your ESP lives elsewhere.
-
-3. **Change host settings** in `hosts/<host>/default.nix`: hostname, timezone, `system.stateVersion`, resume UUID, and the Limine Windows entry (remove it if not dual-booting). Change GPU bus IDs and host-specific graphics settings in `hosts/<host>/graphics.nix` (the NVIDIA/Intel setup only applies to `voidinator`; adjust or remove it for different hardware). Also set `home.stateVersion` in `modules/home/default.nix`.
-
-4. **Change your identity**: `username`, `gitName` and `gitEmail` in `flake.nix`.
-
-5. **Check monitors and input** in `modules/home/hyprland/hyprland.lua` (output, mode, scale, monitor-specific rules).
-
-   Noctalia's saved widgets in `modules/home/noctalia/settings.toml` are monitor-bound: desktop weather/audio visualizer and the lockscreen clock target `eDP-1`, and the saved login boxes target `eDP-1` and `HDMI-A-1`. On outputs with other connector names those saved entries stay hidden but retained, while Noctalia creates a default login box on each connected monitor. Adjust widget outputs in Noctalia settings if you want the layout on another monitor.
-
-6. **Start with Secure Boot disabled**: set `boot.loader.limine.secureBoot.enable = false;` in `hosts/<host>/default.nix` until the first boot works. Then:
-
+2. **Clone the repo** and add the host folder:
    ```bash
-   git add -A
-   nix fmt
-   nix flake check
-   sudo nixos-rebuild switch --flake .#<host>
+   git clone https://github.com/Anirudh-K96/nixos-config.git /mnt/etc/nixos
+   sudo mkdir -p /mnt/etc/nixos/voidinator
+   sudo cp -r /etc/nixos/hosts/voidinator /mnt/etc/nixos/voidinator
    ```
 
-### Art and first-run downloads
+3. **Set username, git identity, disk and bus IDs** in `hosts/voidinator/default.nix` and `hosts/voidinator/graphics.nix`:
+   - Set `username`, `hostname`, `timezone`, `system.stateVersion`
+   - Set GPU bus IDs in `graphics.nix`
+   - Set `boot.resumeDevice` if needed
+   - Keep `boot.loader.limine.secureBoot.enable = false;` until first boot works
+
+4. **Warn to back up dbx before clearing keys**: Before enabling Secure Boot, back up the dbx database:
+   ```bash
+   sudo sbctl backup
+   # Firmware-level backup of dbx is also recommended
+   ```
+
+5. **Keep Secure Boot off** in `hosts/voidinator/default.nix`:
+   ```nix
+   boot.loader.limine.secureBoot.enable = false;
+   ```
+
+6. **Install NixOS**:
+   ```bash
+   sudo nixos-install --flake /etc/nixos/#voidinator
+   ```
+
+7. **Set the user password**:
+   ```bash
+   sudo passwd <username>
+   ```
+
+8. **Reboot**:
+   ```bash
+   reboot
+   ```
+
+9. **Enable Secure Boot** after first successful boot into firmware (machine must be in Setup Mode):
+   ```bash
+   sudo sbctl create-keys
+   sudo sbctl enroll-keys -m -f
+   # Set `boot.loader.limine.secureBoot.enable = true;` and rebuild
+   sudo nixos-rebuild switch --flake .#voidinator
+   # Reboot and enable Secure Boot in firmware
+   ```
+   *Verify with `sbctl status` and `sbctl verify`.*
+
+10. **Every command above is marked untested** — review for your specific hardware before running. Adjust disk partitions, GPU IDs, and host settings as needed.
 
 - `assets/lilac-blackhole-braille-balanced.dur` (Ly login animation) is built for 1366x768 displays.
 - `assets/limine.jpg` (Limine boot art) is 16:9.
