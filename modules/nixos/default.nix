@@ -14,8 +14,5 @@
     ./programs.nix
     ./users.nix
     ./packages.nix
-    ./ly.nix
   ];
-
-  disabledModules = [ "services/display-managers/ly.nix" ];
 }

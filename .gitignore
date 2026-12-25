@@ -2,6 +2,10 @@
 result
 result-*
 
+# Local nixpkgs checkout and backup files
+nixpkgs-source/
+*.bak
+
 # Keys, recovery archives, and secrets
 *.age
 *.key

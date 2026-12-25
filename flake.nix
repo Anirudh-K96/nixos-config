@@ -47,7 +47,7 @@
         specialArgs = {
           inherit inputs pkgs-unstable;
         };
-        modules = [ ./hosts/voidinator ./modules/nixos/ly.nix ];
+        modules = [ ./hosts/voidinator ];
       };
     };
 }
