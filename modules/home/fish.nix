@@ -1,6 +1,9 @@
 # Fish shell configuration.
-{ ... }:
+{ osConfig, ... }:
 
+let
+  host = osConfig.networking.hostName;
+in
 {
   # --- Fish ---
   programs.fish = {
@@ -12,8 +15,8 @@
     '';
     shellAliases = {
       ll = "ls -l";
-      update = "cd /etc/nixos; nix flake update; sudo nixos-rebuild switch --flake /etc/nixos/#voidinator";
-      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/#voidinator";
+      update = "cd /etc/nixos; nix flake update; sudo nixos-rebuild switch --flake /etc/nixos/#${host}";
+      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/#${host}";
     };
     functions = {
       refresh-icons = ''

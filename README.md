@@ -54,7 +54,7 @@ The username is declared once as `username` in `flake.nix` and passed to both Ni
    cp -r hosts/voidinator hosts/<host>
    ```
 
-   In `flake.nix`, set `username` and add a `nixosConfigurations.<host>` entry whose `modules = [ ./hosts/<host> ];` (the existing `voidinator` attribute shows the shape). If the host name changes, update the `#voidinator` in the Fish aliases in `modules/home/fish.nix`.
+   In `flake.nix`, set `username` and add a `nixosConfigurations.<host>` entry whose `modules = [ ./hosts/<host> ];` (the existing `voidinator` attribute shows the shape). The Fish `rebuild`/`update` aliases use `networking.hostName` automatically.
 
 2. **Generate `hardware-configuration.nix`** for the new machine:
 
