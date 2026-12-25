@@ -49,7 +49,7 @@ let
     setup_cmd = dmcfg.sessionData.wrapper;
     brightness_up_cmd = "${lib.getExe pkgs.brightnessctl} -q -n s +10%";
     brightness_down_cmd = "${lib.getExe pkgs.brightnessctl} -q -n s 10%-";
-    bigclock_fg = "0x00AA00AA";
+    bigclock_fg = "0x00C8A5FF";
     corner_top_left = "";
     corner_bottom_left = "";
   }
