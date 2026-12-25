@@ -21,6 +21,7 @@
     ./nvim
     ./zed.nix
     ./vesktop
+    ./obsidian.nix
     ./packages.nix
   ];
 

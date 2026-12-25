@@ -1,0 +1,11 @@
+{
+  "cssTheme": "",
+  "enabledCssSnippets": [
+    "Dashboard-Komorebi",
+    "graph-colors",
+    "noctalia",
+    "cosmic-void"
+  ],
+  "textFontFamily": "Inter",
+  "interfaceFontFamily": ""
+}

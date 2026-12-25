@@ -1,0 +1,186 @@
+/* ===================================
+   Graph Prettification - Philosophy Vault
+   =================================== */
+
+/* --- Graph View Enhancements --- */
+
+/* Node colors based on tags */
+.graph-view.color-fill-tag-nihilism {
+  --graph-fill-color: #ff6b6b;
+  --graph-fill-color-hover: #ee5a5a;
+  --graph-line-color: #ff6b6b44;
+}
+
+.graph-view.color-fill-tag-existentialism {
+  --graph-fill-color: #4ecdc4;
+  --graph-fill-color-hover: #3dbdb4;
+  --graph-line-color: #4ecdc444;
+}
+
+.graph-view.color-fill-tag-absurdism {
+  --graph-fill-color: #ffe66d;
+  --graph-fill-color-hover: #ffd93d;
+  --graph-line-color: #ffe66d44;
+}
+
+.graph-view.color-fill-tag-philosophy {
+  --graph-fill-color: #a29bfe;
+  --graph-fill-color-hover: #9187f3;
+  --graph-line-color: #a29bfe44;
+}
+
+.graph-view.color-fill-tag-literature {
+  --graph-fill-color: #fd79a8;
+  --graph-fill-color-hover: #e84393;
+  --graph-line-color: #fd79a844;
+}
+
+.graph-view.color-fill-tag-religion {
+  --graph-fill-color: #00b894;
+  --graph-fill-color-hover: #00a381;
+  --graph-line-color: #00b89444;
+}
+
+/* Graph canvas background */
+.graph-view {
+  background-color: #0d1117;
+}
+
+/* Node styling */
+.graph-view.color-fill-tag .node {
+  border-width: 2px;
+  border-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.graph-view.color-fill-tag .node:hover {
+  border-color: #ffffff44;
+  transform: scale(1.05);
+}
+
+/* Link styling */
+.graph-view .links {
+  stroke-opacity: 0.4;
+}
+
+/* Graph controls */
+.graph-view .graph-controls {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+}
+
+/* --- Global Theme Enhancements --- */
+
+/* Callout styling */
+.callout {
+  border-radius: 8px;
+  border-left-width: 4px;
+  transition: all 0.2s ease;
+}
+
+.callout:hover {
+  transform: translateX(2px);
+}
+
+/* Tag styling */
+.tag {
+  background-color: #1f2937;
+  color: #9ca3af;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 0.85em;
+  transition: all 0.2s ease;
+}
+
+.tag:hover {
+  background-color: #374151;
+  color: #d1d5db;
+}
+
+/* Link styling */
+.internal-link {
+  color: #60a5fa;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.internal-link:hover {
+  color: #93c5fd;
+  border-bottom-color: #93c5fd;
+}
+
+/* Blockquote styling */
+blockquote {
+  border-left: 4px solid #374151;
+  background-color: #111827;
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+
+/* Heading styling */
+h1 {
+  border-bottom: 2px solid #374151;
+  padding-bottom: 8px;
+}
+
+h2 {
+  color: #60a5fa;
+}
+
+h3 {
+  color: #34d399;
+}
+
+/* Code block styling */
+.markdown-preview-view pre {
+  background-color: #1e293b;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+/* Table styling */
+.markdown-preview-view table {
+  border-collapse: collapse;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.markdown-preview-view th {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  padding: 12px;
+  text-align: left;
+}
+
+.markdown-preview-view td {
+  padding: 12px;
+  border-bottom: 1px solid #374151;
+}
+
+.markdown-preview-view tr:hover td {
+  background-color: #1f2937;
+}
+
+/* Horizontal rule styling */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #374151, transparent);
+  margin: 24px 0;
+}
+
+/* --- Vault-specific classes --- */
+
+/* Philosophy page styling */
+.cssclass-philosophy {
+  --text-normal: #e5e7eb;
+}
+
+/* Literature page styling */
+.cssclass-literature {
+  --text-normal: #d1d5db;
+}
