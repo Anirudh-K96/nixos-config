@@ -11,7 +11,7 @@ Personal NixOS flake for **voidinator**: NixOS 26.11, Hyprland in Lua, Home Mana
       <br><sub>quiet · desktop environment with Noctalia bar</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/limine.jpg" alt="Limine boot loader — LILAC theme, transparent terminal and NixOS logo" width="100%">
+      <img src="assets/screenshots/limine.jpg" alt="Limine boot loader — LILAC theme, transparent terminal and NixOS logo" width="100%">
       <br><sub>boot · LILAC palette 16:9 resolution</sub>
     </td>
   </tr>
