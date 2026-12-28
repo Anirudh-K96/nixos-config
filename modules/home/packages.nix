@@ -22,7 +22,6 @@
     qbittorrent
     pfetch
     pkgs-unstable.luciole
-    kicad
     mpv
     playerctl
     fetch
