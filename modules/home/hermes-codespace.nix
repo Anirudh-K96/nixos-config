@@ -292,7 +292,7 @@ let
       verify_zip="$workdir/verify.zip"
 
       echo "Running full Hermes backup in Codespace $CODESPACE..."
-      if ! timeout 3600 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" hermes backup --output "$remote_zip" >"$remote_log" 2>&1; then
+      if ! timeout 3600 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" "umask 077 && hermes backup --output '$remote_zip'" >"$remote_log" 2>&1; then
         echo "error: remote Hermes backup failed in Codespace $CODESPACE." >&2
         tail -n 20 "$remote_log" >&2 || true
         exit 1
