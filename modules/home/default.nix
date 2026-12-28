@@ -24,6 +24,7 @@
     ./obsidian.nix
     ./luciole
     ./opencode
+    ./hermes.nix
     ./packages.nix
   ];
 
