@@ -25,6 +25,7 @@
     ./luciole
     ./opencode
     ./hermes.nix
+    ./hermes-codespace.nix
     ./packages.nix
   ];
 
