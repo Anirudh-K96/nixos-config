@@ -167,6 +167,42 @@ let
         exit 1
       fi
 
+      if ! timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" 'pgrep -x tailscaled >/dev/null 2>&1'; then
+        echo "Starting Tailscale daemon in Codespace $CODESPACE..."
+        if ! timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" 'bash -lc "sudo nohup tailscaled --tun=userspace-networking >/dev/null 2>&1 </dev/null &"'; then
+          echo "error: failed to start tailscaled in Codespace $CODESPACE." >&2
+          exit 1
+        fi
+        tailscale_ready=0
+        tailscale_deadline=$((SECONDS + 30))
+        while (( SECONDS < tailscale_deadline )); do
+          if timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" 'sudo tailscale status >/dev/null 2>&1'; then
+            tailscale_ready=1
+            break
+          fi
+          sleep 1
+        done
+        if (( ! tailscale_ready )); then
+          echo "error: tailscaled did not become ready in Codespace $CODESPACE." >&2
+          exit 1
+        fi
+      fi
+
+      webapp_status="$(timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" 'hermes webapp --status' 2>/dev/null || true)"
+      if grep -q 'The gateway is not running' <<< "$webapp_status"; then
+        echo "Starting Hermes Webapp in Codespace $CODESPACE..."
+        if ! timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" 'bash -lc "nohup hermes webapp --host 127.0.0.1 --port 9120 --no-open >/dev/null 2>&1 </dev/null &"'; then
+          echo "error: failed to start Hermes Webapp in Codespace $CODESPACE." >&2
+          exit 1
+        fi
+      fi
+
+      echo "Configuring Tailscale Serve for port 9120..."
+      if ! timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=15 "$ALIAS" 'sudo tailscale serve --bg 9120'; then
+        echo "error: failed to configure Tailscale Serve in Codespace $CODESPACE." >&2
+        exit 1
+      fi
+
       pids="$(find_hermes_pids)"
       if [[ -n "$pids" ]]; then
         echo "Hermes Desktop is already running."
